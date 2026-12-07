@@ -1,0 +1,33 @@
+name: pricebell
+version: 1.0.0
+description: "Google Shopping prices in 33 countries for Hermes through the PriceBell API: search Google Shopping, read a product's price history and sellers, compare its price across countries, and keep a watchlist that checks prices on a schedule and emails on drops."
+author: PriceBell
+license: MIT
+requires_hermes: ">=0.21.6"
+provides_tools:
+  - pricebell_search_google_shopping
+  - pricebell_price_history
+  - pricebell_track_product
+  - pricebell_list_tracked
+  - pricebell_tracked_product
+  - pricebell_update_tracking
+  - pricebell_check_now
+  - pricebell_stop_tracking
+  - pricebell_sellers
+  - pricebell_compare_countries
+  - pricebell_track_in_countries
+  - pricebell_update_comparison
+  - pricebell_leave_comparison
+  - pricebell_account
+provides_hooks: []
+provides_middleware: []
+requires_env:
+  - name: PRICEBELL_API_KEY
+    description: PriceBell API key
+    url: https://www.pricebell.dev/app#api
+    secret: true
+config_schema:
+  api_key:
+    type: secret
+    env: PRICEBELL_API_KEY
+    label: PriceBell API key
